@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-073631-6172-KoljancicOblakSingleLoopDoublePathNSSP",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$ and a position $k\\in\\{1,\\ldots,n\\}$, take the path on $1,\\ldots,n$, put an arc in each direction between consecutive vertices, and put its only loop at $k$. A real $n\\times n$ matrix $A=(a_{ij})$ realizes this pattern exactly when\n$$\na_{ij}\\ne 0\\quad\\Longleftrightarrow\\quad |i-j|=1\\ \\text{or}\\ i=j=k.\n$$\nA realizing matrix has the non-symmetric strong spectral property (nSSP) if every real $n\\times n$ matrix $X=(x_{ij})$ satisfying\n$$\na_{ij}x_{ij}=0\\ \\text{for all }i,j,\\qquad AX^{\\mathsf T}-X^{\\mathsf T}A=0\n$$\nis zero.\n\nThe pattern requires nSSP if every realization has it, allows nSSP if at least one realization has it, and only allows nSSP if it has both a realization with nSSP and a realization without it. Prove the following classification for every $(n,k)$ in the stated range.\n\n- The pattern allows nSSP if and only if $n$ is even or $k$ is odd.\n- It requires nSSP if and only if $k=1$, $k=n$, or $n$ is even and either $k=2$ or $k+1=n$.\n- It only allows nSSP if and only if $3\\le k$, $k+2\\le n$, and either $n$ is even or $k$ is odd.\n- It does not allow nSSP if and only if $n$ is odd and $k$ is even.",
+          "title": "The Non-Symmetric Strong Spectral Property of Double Paths with a Single Loop (Koljančić–Oblak, Problem 1.6)",
+          "value": "The order and loop position determine exactly when all real realizing matrices have the nSSP and when the pattern admits at least one realization with the property."
+        },
+        "zh": {
+          "statement": "令 $n$ 为正整数，取 $k\\in\\{1,\\ldots,n\\}$。在顶点 $1,\\ldots,n$ 上作一条路径，把每对相邻顶点用方向相反的两条弧连接，并只在顶点 $k$ 放一个自环。实 $n\\times n$ 矩阵 $A=(a_{ij})$ 恰好实现该模式的条件是\n$$\na_{ij}\\ne 0\\quad\\Longleftrightarrow\\quad |i-j|=1\\ \\text{或}\\ i=j=k.\n$$\n若每个满足下列条件的实 $n\\times n$ 矩阵 $X=(x_{ij})$ 均为零矩阵，则称 $A$ 具有非对称强谱性质（nSSP）。\n$$\na_{ij}x_{ij}=0\\ \\text{对所有 }i,j\\text{ 成立},\\qquad AX^{\\mathsf T}-X^{\\mathsf T}A=0.\n$$\n\n每个实现都具有 nSSP 时，称该模式必具有 nSSP。至少一个实现具有 nSSP 时，称该模式允许 nSSP。既有具有 nSSP 的实现，也有缺少该性质的实现时，称该模式仅允许 nSSP。证明下列分类对所述范围内的每一对 $(n,k)$ 成立。\n\n- 该模式允许 nSSP 当且仅当 $n$ 为偶数或 $k$ 为奇数。\n- 该模式必具有 nSSP 当且仅当 $k=1$、$k=n$，或 $n$ 为偶数且满足 $k=2$ 与 $k+1=n$ 中至少一项。\n- 该模式仅允许 nSSP 当且仅当 $3\\le k$、$k+2\\le n$，并且满足「$n$ 为偶数或 $k$ 为奇数」。\n- 该模式不允许 nSSP 当且仅当 $n$ 为奇数且 $k$ 为偶数。",
+          "title": "单自环双路径的非对称强谱性质分类（Koljančić–Oblak 问题 1.6）",
+          "value": "阶数和自环位置精确决定哪些模式的全部实矩阵实现均具有 nSSP，以及哪些模式至少有一个实现具有该性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sara Koljančić",
+          "Polona Oblak"
+        ],
+        "locator": "§5, single-loop subproblem immediately before Question 5.11, p. 22, of Problem 1.6(a)–(c), p. 3",
+        "path": "README.md",
+        "prior_credit": "Sara Koljančić and Polona Oblak posed the single-loop subproblem in §5, p. 22. Their Theorem 5.5 with m = 1 and Theorem 5.7(B), together with path reversal, establish the requiring families. Their Theorem 5.7(C)(c) excludes allowance at even positions of odd paths. Carptopus, Theorem 5.2, completes single-loop allowance and uses that same obstruction. For the remaining allowable positions both arms have at least two vertices. Scaling one unit-weight arm to share a positive eigenvalue with the other gives a symmetric failure by Carptopus's Theorem 4.1. The full three-way classification follows from these results. Haobo Ma and Wenlin Zhang, Theorem 1, also prove the allowance criterion for arbitrary loop sets, with positive integer witnesses. Their Corollary 5 gives the symmetric criterion and the unit-edge gcd test, and Corollary 6 includes the odd central-single-loop classification and the all-interior-loop family. The TrureTuring theorem linked under Question 5.11 supplies the even-order existence direction through the singleton specialization.",
+        "revision": "52a49e98b876966e963590796fb1a2835db4f49f",
+        "sha256": "5c1607a841ce84b943724966cd6606aa817b3036dcc77f72b12bcbd64b34c332"
+      },
+      "state": "preparing",
+      "target_digest": "270caa41cfca43830748dae88fc812b011fe36082599d926d886613e0fb920cb"
+    }
+  }
 }
