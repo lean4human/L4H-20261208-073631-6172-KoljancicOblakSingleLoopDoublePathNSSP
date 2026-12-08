@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$ and a position $k\\in\\{1,\\ldots,n\\}$",
+      "id": "positive-order",
+      "lean_fragment": "∀ n : ℕ, 0 < n → ∀ loop : Fin n,\n    let k := loop.val + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_{ij}\\ne 0\\quad\\Longleftrightarrow\\quad |i-j|=1\\ \\text{or}\\ i=j=k.",
+      "id": "exact-support",
+      "lean_fragment": "∀ i j, A i j ≠ 0 ↔ singleLoopDoublePath_arc loop i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_{ij}x_{ij}=0\\ \\text{for all }i,j,\\qquad AX^{\\mathsf T}-X^{\\mathsf T}A=0",
+      "id": "nssp-test",
+      "lean_fragment": "∀ X : Matrix (Fin n) (Fin n) ℝ,\n    (∀ i j, A i j * X i j = 0) →\n    A * X.transpose - X.transpose * A = 0 →\n    X = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pattern allows nSSP if and only if $n$ is even or $k$ is odd.",
+      "id": "allowance",
+      "lean_fragment": "singleLoopDoublePath_Allows loop ↔ Even n ∨ Odd k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It requires nSSP if and only if $k=1$, $k=n$, or $n$ is even and either $k=2$ or $k+1=n$.",
+      "id": "requirement",
+      "lean_fragment": "singleLoopDoublePath_Requires loop ↔ k = 1 ∨ k = n ∨ (Even n ∧ (k = 2 ∨ k + 1 = n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It only allows nSSP if and only if $3\\le k$, $k+2\\le n$, and either $n$ is even or $k$ is odd.",
+      "id": "only-allowance",
+      "lean_fragment": "singleLoopDoublePath_Allows loop ∧ ¬ singleLoopDoublePath_Requires loop ↔ (Even n ∨ Odd k) ∧ 3 ≤ k ∧ k + 2 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It does not allow nSSP if and only if $n$ is odd and $k$ is even.",
+      "id": "non-allowance",
+      "lean_fragment": "¬ singleLoopDoublePath_Allows loop ↔ Odd n ∧ Even k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-52a49e98b876966e963590796fb1a2835db4f49f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives a uniform explicit criterion for each class on positive-order double paths with exactly one loop.",
+      "credit": "Koljančić and Oblak posed the classification and proved the endpoint, next-to-endpoint and odd-order obstruction families. Carptopus supplied the two-arm spectral criterion and complete singleton allowance criterion, from which the other requirement failures follow by arm scaling. Ma and Zhang v2 supply explicit integer witnesses and selected three-way families, and credit Carptopus for the prior allowance boundary.",
+      "motivation": "Koljančić and Oblak ask how the position of a unique loop determines the nSSP class of a double path.",
+      "statement": "For a positive integer $n$ and a position $k\\in\\{1,\\ldots,n\\}$, take the path on $1,\\ldots,n$, put an arc in each direction between consecutive vertices, and put its only loop at $k$. A real $n\\times n$ matrix $A=(a_{ij})$ realizes this pattern exactly when\n$$\na_{ij}\\ne 0\\quad\\Longleftrightarrow\\quad |i-j|=1\\ \\text{or}\\ i=j=k.\n$$\nA realizing matrix has the non-symmetric strong spectral property (nSSP) if every real $n\\times n$ matrix $X=(x_{ij})$ satisfying\n$$\na_{ij}x_{ij}=0\\ \\text{for all }i,j,\\qquad AX^{\\mathsf T}-X^{\\mathsf T}A=0\n$$\nis zero.\n\nThe pattern requires nSSP if every realization has it, allows nSSP if at least one realization has it, and only allows nSSP if it has both a realization with nSSP and a realization without it. Prove the following classification for every $(n,k)$ in the stated range.\n\n- The pattern allows nSSP if and only if $n$ is even or $k$ is odd.\n- It requires nSSP if and only if $k=1$, $k=n$, or $n$ is even and either $k=2$ or $k+1=n$.\n- It only allows nSSP if and only if $3\\le k$, $k+2\\le n$, and either $n$ is even or $k$ is odd.\n- It does not allow nSSP if and only if $n$ is odd and $k$ is even.",
+      "title": "The Non-Symmetric Strong Spectral Property of Double Paths with a Single Loop (Koljančić–Oblak, Problem 1.6)"
+    },
+    "zh": {
+      "contribution": "冻结命题给出每一正阶和每一单环位置的允许性及三类充要条件。",
+      "credit": "原作者证明了端点及偶阶次端点等子族。Carptopus 给出两臂谱判据和单环允许性判据。结合共享特征值的缩放构造可得完整三分类。Ma 与 Zhang 的 v2 给出整数权见证及若干三分类子族，并注明 Carptopus 已证明允许性界线。",
+      "motivation": "Koljančić 与 Oblak 在第 5 节提出单环子题，询问自环位置如何决定双路径的非对称强谱性质分类。",
+      "statement": "令 $n$ 为正整数，取 $k\\in\\{1,\\ldots,n\\}$。在顶点 $1,\\ldots,n$ 上作一条路径，把每对相邻顶点用方向相反的两条弧连接，并只在顶点 $k$ 放一个自环。实 $n\\times n$ 矩阵 $A=(a_{ij})$ 恰好实现该模式的条件是\n$$\na_{ij}\\ne 0\\quad\\Longleftrightarrow\\quad |i-j|=1\\ \\text{或}\\ i=j=k.\n$$\n若每个满足下列条件的实 $n\\times n$ 矩阵 $X=(x_{ij})$ 均为零矩阵，则称 $A$ 具有非对称强谱性质（nSSP）。\n$$\na_{ij}x_{ij}=0\\ \\text{对所有 }i,j\\text{ 成立},\\qquad AX^{\\mathsf T}-X^{\\mathsf T}A=0.\n$$\n\n每个实现都具有 nSSP 时，称该模式必具有 nSSP。至少一个实现具有 nSSP 时，称该模式允许 nSSP。既有具有 nSSP 的实现，也有缺少该性质的实现时，称该模式仅允许 nSSP。证明下列分类对所述范围内的每一对 $(n,k)$ 成立。\n\n- 该模式允许 nSSP 当且仅当 $n$ 为偶数或 $k$ 为奇数。\n- 该模式必具有 nSSP 当且仅当 $k=1$、$k=n$，或 $n$ 为偶数且满足 $k=2$ 与 $k+1=n$ 中至少一项。\n- 该模式仅允许 nSSP 当且仅当 $3\\le k$、$k+2\\le n$，并且满足「$n$ 为偶数或 $k$ 为奇数」。\n- 该模式不允许 nSSP 当且仅当 $n$ 为奇数且 $k$ 为偶数。",
+      "title": "单自环双路径的非对称强谱性质分类（Koljančić–Oblak 问题 1.6）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-073631-6172-KoljancicOblakSingleLoopDoublePathNSSP",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the only vertex is an endpoint and the sole nonzero entry forces X = 0. At n = 2 both positions are endpoints. Path reversal sends k to n + 1 − k and preserves exact support, the entrywise product constraint and the transpose commutator.",
+    "correspondence": {
+      "conclusion": "The three classes are expressed by explicit arithmetic predicates, with the allowance criterion stated as well.",
+      "correspondence": "The printed classification is a complete answer to the authors’ single-loop question. The later written theorems and the rescaling argument account for every predicate in the frozen statement.",
+      "definitions": "The manuscript and Lean use the same exact support, unrestricted real nSSP test and existential and universal quantifiers.",
+      "hypotheses": "The order n is a positive natural number, the chosen vertex is loop : Fin n, and its one-based index is k = loop.val + 1. Both matrices act on Fin n over ℝ.",
+      "reviewer": "site-review-pnMrlPWk__fzR70HTgoTlmqvJSImKYjM9FNT3KVNazY",
+      "scope": "All singleton loop sets and positive orders. Question 5.11 asks for allowance on positive even paths with arbitrary nonempty loop sets. Problem 1.6 also asks for the three-way classification for general loop sets.",
+      "source_statement": "Sara Koljančić and Polona Oblak, arXiv:2604.21552v1, Problem 1.6(a)–(c), p. 3, restricted to the single-loop subproblem posed in §5, p. 22, immediately before Question 5.11. The same paragraph appears on journal p. 776. Definitions 1.1, 1.3 and 1.5 fix the property, the quantifiers and the support."
+    },
+    "dependencies": "Koljančić and Oblak, Theorems 5.5 and 5.7(B), (C)(c), and Carptopus v0.2, Theorems 4.1 and 5.2. Ma and Zhang v2, Theorem 1 and Corollaries 5–6, supply further written evidence. The Lean target uses Mathlib matrices over ℝ and natural-number parity.",
+    "domains": "The order n is a positive natural number, the chosen vertex is loop : Fin n, and its one-based index is k = loop.val + 1. Both matrices act on Fin n over ℝ.",
+    "nonvacuity": "Every stated pattern has a real realization, given by its zero–one adjacency matrix. Universal possession therefore implies allowance. Allowance together with failure of universal possession means that both a successful and a failing realization exist.",
+    "preparer": "site-publication-52a49e98b876966e963590796fb1a2835db4f49f",
+    "reviewer": "site-review-pnMrlPWk__fzR70HTgoTlmqvJSImKYjM9FNT3KVNazY",
+    "source_sha256": "5c1607a841ce84b943724966cd6606aa817b3036dcc77f72b12bcbd64b34c332",
+    "target_digest": "270caa41cfca43830748dae88fc812b011fe36082599d926d886613e0fb920cb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sara Koljančić",
+      "Polona Oblak"
+    ],
+    "locator": "§5, single-loop subproblem immediately before Question 5.11, p. 22, of Problem 1.6(a)–(c), p. 3",
+    "path": "README.md",
+    "prior_credit": "Sara Koljančić and Polona Oblak posed the single-loop subproblem in §5, p. 22. Their Theorem 5.5 with m = 1 and Theorem 5.7(B), together with path reversal, establish the requiring families. Their Theorem 5.7(C)(c) excludes allowance at even positions of odd paths. Carptopus, Theorem 5.2, completes single-loop allowance and uses that same obstruction. For the remaining allowable positions both arms have at least two vertices. Scaling one unit-weight arm to share a positive eigenvalue with the other gives a symmetric failure by Carptopus's Theorem 4.1. The full three-way classification follows from these results. Haobo Ma and Wenlin Zhang, Theorem 1, also prove the allowance criterion for arbitrary loop sets, with positive integer witnesses. Their Corollary 5 gives the symmetric criterion and the unit-edge gcd test, and Corollary 6 includes the odd central-single-loop classification and the all-interior-loop family. The TrureTuring theorem linked under Question 5.11 supplies the even-order existence direction through the singleton specialization.",
+    "revision": "52a49e98b876966e963590796fb1a2835db4f49f",
+    "sha256": "5c1607a841ce84b943724966cd6606aa817b3036dcc77f72b12bcbd64b34c332"
+  },
+  "source_digest": "5c1607a841ce84b943724966cd6606aa817b3036dcc77f72b12bcbd64b34c332",
+  "sources": {
+    "README.md": {
+      "sha256": "5c1607a841ce84b943724966cd6606aa817b3036dcc77f72b12bcbd64b34c332"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Nat.Even\nimport Mathlib.Data.Matrix.Basic\nimport Mathlib.Basic.Real.Basic\n\n/-!\nSara Koljančić and Polona Oblak, arXiv:2604.21552v1, Problem 1.6(a)–(c)\nrestricted to the single-loop subproblem posed in §5, p. 22.\n-/\n\n/-- The two arcs between neighboring vertices and the loop at `loop`. -/\ndef singleLoopDoublePath_arc {n : ℕ} (loop i j : Fin n) : Prop :=\n  i.val + 1 = j.val ∨ j.val + 1 = i.val ∨ (i = loop ∧ j = loop)\n\n/-- The real matrices with exactly this zero–nonzero pattern. -/\ndef singleLoopDoublePath_Realizes {n : ℕ} (loop : Fin n) (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∀ i j, A i j ≠ 0 ↔ singleLoopDoublePath_arc loop i j\n\n/-- Definition 1.1 applied to an unrestricted real test matrix. -/\ndef singleLoopDoublePath_HasNSSP {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∀ X : Matrix (Fin n) (Fin n) ℝ,\n    (∀ i j, A i j * X i j = 0) →\n    A * X.transpose - X.transpose * A = 0 →\n    X = 0\n\ndef singleLoopDoublePath_Requires {n : ℕ} (loop : Fin n) : Prop :=\n  ∀ A, singleLoopDoublePath_Realizes loop A → singleLoopDoublePath_HasNSSP A\n\ndef singleLoopDoublePath_Allows {n : ℕ} (loop : Fin n) : Prop :=\n  ∃ A, singleLoopDoublePath_Realizes loop A ∧ singleLoopDoublePath_HasNSSP A\n\n/-- Allowance and the three classes in Problem 1.6, in terms of the\none-based loop position `k`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ loop : Fin n,\n    let k := loop.val + 1\n    (singleLoopDoublePath_Allows loop ↔ Even n ∨ Odd k) ∧\n    (singleLoopDoublePath_Requires loop ↔ k = 1 ∨ k = n ∨ (Even n ∧ (k = 2 ∨ k + 1 = n))) ∧\n    (singleLoopDoublePath_Allows loop ∧ ¬ singleLoopDoublePath_Requires loop ↔ (Even n ∨ Odd k) ∧ 3 ≤ k ∧ k + 2 ≤ n) ∧\n    (¬ singleLoopDoublePath_Allows loop ↔ Odd n ∧ Even k)\n",
+    "state": "preparing",
+    "target_digest": "270caa41cfca43830748dae88fc812b011fe36082599d926d886613e0fb920cb"
+  },
+  "target_id": "proposition"
+}

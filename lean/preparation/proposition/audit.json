@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 1 the sole legal k is 1, the only graph arc is the loop, and all four stated predicates specialize correctly. The n = 0 case is excluded by the original Problem 1.6.",
+      "clause": "positive-order",
+      "conclusion": "All positive orders and all single-loop positions are included.",
+      "definitions": "The Fin index gives exactly the paper’s legal one-based positions.",
+      "dependencies": "Problem 1.6 on paper p. 3 quantifies over every positive integer n. The §5 paragraph on p. 22 restricts this question to singleton loop sets; a singleton is in bijection with its sole vertex.",
+      "hypotheses": "The positivity premise 0 < n and the bound loop.val < n ensure exactly 1 ≤ k ≤ n. Conversely every legal k defines the Fin index k − 1.",
+      "nonvacuity": "Each positive n has at least one element of Fin n. Every legal k has the adjacency matrix with its single diagonal one at k and ones at the neighboring off-diagonal positions.",
+      "quantifiers": "For every natural number n strictly greater than zero, every loop in Fin n is tested. The map loop ↦ loop.val + 1 is a bijection to the legal natural positions 1 through n.",
+      "scope_and_credit": "Sara Koljančić and Polona Oblak, arXiv:2604.21552v1, Problem 1.6(a)–(c), p. 3, restricted to the single-loop subproblem posed in §5, p. 22, immediately before Question 5.11. The same paragraph appears on journal p. 776. Definitions 1.1, 1.3 and 1.5 fix the property, the quantifiers and the support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the successor equalities are impossible and the loop disjunct is true precisely for the sole entry. For an endpoint loop, the graph has one incident undirected path edge when n ≥ 2.",
+      "clause": "exact-support",
+      "conclusion": "A realizes the pattern exactly when its nonzero support equals the prescribed arc set.",
+      "definitions": "The two oriented successor relations encode adjacency. The last disjunct is the single loop.",
+      "dependencies": "Definition 1.5 and the following exact-support characterization on p. 3 use |i−j| = 1 or i = j in L. For a singleton L = {k}, i = j in L is equivalent to i = k and j = k.",
+      "hypotheses": "Each index lies in Fin n and hence denotes a valid vertex. The disjunction of adjacent indices or two equal loop indices allows exactly the prescribed arcs in both directions.",
+      "nonvacuity": "Setting A i j to 1 exactly when singleLoopDoublePath_arc loop i j holds and to 0 elsewhere realizes the pattern. Nonzero weights on any allowed positions may be chosen independently.",
+      "quantifiers": "The support condition ranges over every pair i,j of Fin n for an arbitrary real square matrix A, with the unique loop index fixed.",
+      "scope_and_credit": "Sara Koljančić and Polona Oblak, arXiv:2604.21552v1, Problem 1.6(a)–(c), p. 3, restricted to the single-loop subproblem posed in §5, p. 22, immediately before Question 5.11. The same paragraph appears on journal p. 776. Definitions 1.1, 1.3 and 1.5 fix the property, the quantifiers and the support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the nonzero loop weight forces the only entry of X to vanish from the first premise alone. Under reversing the path, simultaneous permutation of rows and columns commutes with transpose, products, difference and zero.",
+      "clause": "nssp-test",
+      "conclusion": "Every real test matrix satisfying the two equations is zero.",
+      "definitions": "The Hadamard product vanishes entrywise. The commutator uses the transpose of the test matrix.",
+      "dependencies": "Koljančić and Oblak Definition 1.1, p. 1, requires the only X satisfying A ◦ X = [A,Xᵀ] = O to be O. Lean Mathlib matrix multiplication and transpose express the same two conditions.",
+      "hypotheses": "The first premise is the entrywise product being zero at every pair (i,j), including the loop. The second premise is the matrix identity A Xᵀ − Xᵀ A = 0, equivalent to equality of the two products.",
+      "nonvacuity": "The zero test matrix always satisfies both equations. A nonzero X obeying both is exactly a certificate that A fails the property, and no additional symmetry or diagonal hypothesis is imposed.",
+      "quantifiers": "For each realizing A, every real matrix X indexed by the same Fin n is permitted. Both equations are hypotheses of the implication to X = 0.",
+      "scope_and_credit": "Sara Koljančić and Polona Oblak, arXiv:2604.21552v1, Problem 1.6(a)–(c), p. 3, restricted to the single-loop subproblem posed in §5, p. 22, immediately before Question 5.11. The same paragraph appears on journal p. 776. Definitions 1.1, 1.3 and 1.5 fix the property, the quantifiers and the support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 the nonzero scalar realization succeeds. For n=2 both loop positions succeed. Reversal preserves the parity criterion because for odd n the reflected index n+1−k has the same parity as k, and for even n the first disjunct already holds.",
+      "clause": "allowance",
+      "conclusion": "Even n or odd k is necessary and sufficient. Lemma 5.1 of Carptopus scales one arm to avoid the finitely many nonzero spectral collisions, since the two branches cannot both have zero eigenvalues in those parity cases. Theorem 4.1 supplies an nSSP realization. Odd n and even k are excluded for arbitrary real weights by the original Theorem 5.7(C)(c).",
+      "definitions": "Allows quantifies existentially over exact-support real matrices, as in Definition 1.3.",
+      "dependencies": "Carptopus v0.2 Theorems 4.1 and 5.2 and Lemma 5.1 give the equivalence. Ma and Zhang v2 Theorem 1 also supplies positive integer witnesses for this singleton specialization. The fixed TrureTuring result supplies positive even-order existence only.",
+      "hypotheses": "Delete the unique loop vertex. The two zero-diagonal arms have orders k−1 and n−k. When n is even these orders have opposite parity, and when n and k are odd both are even. The sole other case gives two odd arms.",
+      "nonvacuity": "The constructive direction gives a real symmetric exact-support example with the desired property, which is permitted by the unrestricted existential domain. In the odd-order even-position case the original theorem supplies an obstruction for every realization.",
+      "quantifiers": "For each positive n and each legal k, the left side is existence of an exact-support real A whose every test X obeys the implication in Definition 1.1.",
+      "scope_and_credit": "Sara Koljančić and Polona Oblak, arXiv:2604.21552v1, Problem 1.6(a)–(c), p. 3, restricted to the single-loop subproblem posed in §5, p. 22, immediately before Question 5.11. The same paragraph appears on journal p. 776. Definitions 1.1, 1.3 and 1.5 fix the property, the quantifiers and the support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the single endpoint case is correct. At n=2 both indices satisfy the endpoint clause. For n=3 only endpoints qualify, and the middle vertex is forbidden by parity. At n=4 all positions qualify. For n=5,k=3 the two length-two arms can have identical unit weights, giving the needed failure.",
+      "clause": "requirement",
+      "conclusion": "Theorem 5.5 with m=1 and reversal gives universal possession at endpoints. Theorem 5.7(B) and reversal gives it at even-order next-to-endpoints. Nonallowance rules out requirement since each pattern is realizable. For every remaining allowable index, both zero-diagonal arms contain at least two vertices. Give the internal edges weight one. Each arm has a positive eigenvalue, for example by positive Rayleigh quotient on the two endpoints of an internal edge. Scale all internal edges of one arm by the ratio of two positive eigenvalues so that the branches share an eigenvalue. The resulting symmetric exact-support A fails nSSP by Carptopus Theorem 4.1. The central loop and attachment edges can all have weight one.",
+      "definitions": "Requires quantifies over all exact-support real matrices. The parity condition applies only to the next-to-endpoint positions.",
+      "dependencies": "Koljančić–Oblak Theorems 5.5 and 5.7(B) establish sufficiency for arbitrary real weights, using reversal. The necessity construction follows from the symmetric spectral obstruction in Carptopus v0.2 Theorem 4.1, also explicitly derived in Ma–Zhang v2 Corollary 5.",
+      "hypotheses": "All legal indices satisfy 1 ≤ k ≤ n. An endpoint is k=1 or k=n. A next-to-endpoint at even order is k=2 or k+1=n. Any other allowable index has 3 ≤ k and k+2 ≤ n, since odd-order next-to-endpoint indices are even.",
+      "nonvacuity": "Realizability makes universal possession imply allowance, so a forbidden pattern cannot fall vacuously into the requiring class. For every interior allowable pattern in the complement the scaled-arm construction gives a concrete exact-support failing realization.",
+      "quantifiers": "For every positive order and every singleton loop, singleLoopDoublePath_Requires universally quantifies over all real matrices A with that exact support, each with the unrestricted nSSP test.",
+      "scope_and_credit": "Sara Koljančić and Polona Oblak, arXiv:2604.21552v1, Problem 1.6(a)–(c), p. 3, restricted to the single-loop subproblem posed in §5, p. 22, immediately before Question 5.11. The same paragraph appears on journal p. 776. Definitions 1.1, 1.3 and 1.5 fix the property, the quantifiers and the support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n ≤ 4 the two arm-size inequalities cannot both hold, so this class is empty. At n=5,k=3 it gives Example 5.10, and at n=6,k=3 or k=4 it gives Example 5.9 and reversal.",
+      "clause": "only-allowance",
+      "conclusion": "Intersecting the allowance predicate with the complement of the requirement predicate yields exactly Even n or Odd k together with 3 ≤ k and k+2 ≤ n. Conversely these bounds exclude every requiring position and retain allowance by the first biconditional.",
+      "definitions": "This is Problem 1.6(b), in which both a successful and a failing realization exist.",
+      "dependencies": "Problem 1.6(b) defines the intermediate class. The first two biconditionals proved from the original and Carptopus results imply this clause by the arithmetic of legal indices; Examples 5.9–5.10 agree with it.",
+      "hypotheses": "By the index bounds, failure of both endpoint equalities implies 2 ≤ k and k+1 ≤ n. For even n the additional two next-to-endpoint equalities must fail. For odd n, allowance forces k odd, excluding both next-to-endpoint positions because n−1 and 2 are even.",
+      "nonvacuity": "The allowing witness and the scaled-arm failure described above both realize exactly the same singleton-loop pattern. Classical negation of the universal implication over realizing matrices guarantees a failing realization as required by Problem 1.6(b).",
+      "quantifiers": "The claim holds for every positive n and every legal k. Allows asserts existence of a successful realizing A and the negation of Requires classically asserts existence of a failing realization.",
+      "scope_and_credit": "Sara Koljančić and Polona Oblak, arXiv:2604.21552v1, Problem 1.6(a)–(c), p. 3, restricted to the single-loop subproblem posed in §5, p. 22, immediately before Question 5.11. The same paragraph appears on journal p. 776. Definitions 1.1, 1.3 and 1.5 fix the property, the quantifiers and the support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 no even position exists and no pattern is forbidden. For n=3,k=2 and n=5,k=2 or k=4 this is the forbidden class reported by the paper. For every even n the right side is false.",
+      "clause": "non-allowance",
+      "conclusion": "In the odd-order even-loop case, partition the odd and even vertices. The odd–odd block of A is zero and the off-diagonal rectangular blocks have more odd rows than even rows. A nonzero right kernel vector u and a nonzero left kernel vector v supported on odd vertices give X = v uᵀ with A ◦ X = 0 and A Xᵀ = Xᵀ A = 0. This proves failure for arbitrary real realizations. All other parity cases have a witness by the allowance clause.",
+      "definitions": "Negating Allows rules out every real exact-support witness.",
+      "dependencies": "The original Theorem 5.7(C)(c) gives the obstruction for any loop set contained in the even vertices of an odd path. Carptopus Theorem 5.2 and Ma–Zhang Theorem 1 supply the complementary existence cases.",
+      "hypotheses": "Natural-number parity is total and exclusive, so negating Even n ∨ Odd k is equivalent to Odd n ∧ Even k.",
+      "nonvacuity": "The kernel argument starts with an arbitrary exact-support A and produces a nonzero X, independent of signs or values of its nonzero coefficients. The pattern itself still has an adjacency-matrix realization.",
+      "quantifiers": "For every positive n and legal k, ¬ Allows means every real A realizing the given singleton pattern fails nSSP.",
+      "scope_and_credit": "Sara Koljančić and Polona Oblak, arXiv:2604.21552v1, Problem 1.6(a)–(c), p. 3, restricted to the single-loop subproblem posed in §5, p. 22, immediately before Question 5.11. The same paragraph appears on journal p. 776. Definitions 1.1, 1.3 and 1.5 fix the property, the quantifiers and the support.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e2e8fd5b02ed32dd342aab2686eb7584745fca17ceda67a7d6fdcfb227770a53",
+  "repository": "lean4human/L4H-20261208-073631-6172-KoljancicOblakSingleLoopDoublePathNSSP",
+  "reviewer_operation": "site-review-pnMrlPWk__fzR70HTgoTlmqvJSImKYjM9FNT3KVNazY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The verifiable source scope is the single-loop task on p. 22, read with the three classes of Problem 1.6 and Definitions 1.1, 1.3 and 1.5. The frozen English manuscript and the production English and Chinese statements agree with the Lean definitions and every arithmetic clause. The written allowance theorem settles both allowance cases. The original requiring families and the spectral obstruction cover the requirement boundary. The proof of the obstruction uses a symmetric counterexample within the full real matrix domain. The two remaining biconditionals follow from the two primary criteria and the bounds on k. The submitted Lean bytes match both frozen target copies and the review-context digest. In particular, the prior general Problem 1.6 asks for every loop set, whereas this frozen subproblem fixes cardinality one and gives explicit predicates. Question 5.11, already represented by a separate problem, supplies existential allowance in even order. The other two registered questions concern minimum arc counts. Neither that even-order existence statement nor a minimum arc count classifies arbitrary singleton positions. The four arithmetic clauses exhaust all three disjoint outcomes for legal singleton indices; the distinction between existence and universal possession is witnessed by the scaled-arm counterexamples. No full Lean proof is identified at the fixed upstream revision.",
+  "source_digest": "5c1607a841ce84b943724966cd6606aa817b3036dcc77f72b12bcbd64b34c332",
+  "target_id": "proposition"
+}
